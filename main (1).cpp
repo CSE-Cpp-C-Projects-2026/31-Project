@@ -1,116 +1,81 @@
-#include<iostream>
-#include<string>
-using namespace std;
+// Traveller Class
 class Traveller
 {
 public:
-    int travellerId;
-    string travellerName, contactNumber, travelPreferences;
-    int groupSize;
-    string tripStartDate, tripEndDate;
-    void registerTraveller()
+    int id,groupSize;
+    string name,phone,preference;
+    void add()
     {
         cout<<"Enter Traveller ID: ";
-        cin>>travellerId;
-        cin.ignore();
-        cout<<"Enter Traveller Name: ";
-        getline(cin, travellerName);
-        cout<<"Enter Contact Number: ";
-        cin>>contactNumber;
-        cout<<"Enter Travel Preferences: ";
-        cin>>travelPreferences;
+        cin>>id;
+        cout<<"Enter Name: ";
+        cin>>ws;
+        getline(cin,name);
+        cout<<"Enter Phone Number: ";
+        getline(cin,phone);
+        cout<<"Enter Travel Preference: ";        //-preferences- Adventure,Historical Places,Beach, Hill Station,Religious Places
+        getline(cin,preference);
         cout<<"Enter Group Size: ";
-        cin >> groupSize;
-        cout<<"Enter Trip Start Date: ";
-        cin >> tripStartDate;
-        cout << "Enter Trip End Date: ";
-        cin>>tripEndDate;
+        cin>>groupSize;
     }
-    void modifyTraveller()
+    void display()
     {
-        cout <<"Enter updated details:" << endl;
-        cin.ignore();
-        cout <<"Enter Traveller Name: ";
-        getline(cin, travellerName);
-        cout<<"Enter Contact Number: ";
-        cin>>contactNumber;
-        cout<<"Enter Travel Preferences: ";
-        cin>>travelPreferences;
-        cout<<"Enter Group Size: ";
-        cin >> groupSize;
-        cout<<"Enter Trip Start Date: ";
-        cin>>tripStartDate;
-        cout<<"Enter Trip End Date: ";
-        cin>>tripEndDate;
-    }
-    void displayTraveller()
-    {
-        cout<<"Traveller ID: "<<travellerId<<endl;
-        cout<<"Name: " <<travellerName<<endl;
-        cout<<"contact: " <<contactNumber<<endl;
-        cout<<"Preference: " <<travelPreferences<<endl;
-        cout<<"Group size: " <<groupSize<<endl;
-        cout<<"Start date: " <<tripStartDate<<endl;
-        cout<<"End date: " <<tripEndDate<<endl;
+        cout<<"\nTraveller ID: "<<id;
+        cout<<"\nName: "<<name;
+        cout<<"\nPhone: "<<phone;
+        cout<<"\nPreference: "<<preference;
+        cout<<"\nGroup Size: "<<groupSize<<endl;
     }
 };
+
+// Destination Class
 class Destination
 {
 public:
-    int destinationId;
-    string destinationName, location, category;
-    int visitDuration;
-    float Cost;
-    void addDestination()
+    int id,days,capacity;
+    string name,location,category;
+    float cost;
+    void add()
     {
         cout<<"Enter Destination ID: ";
-        cin>>destinationId;
-        cin.ignore();
-        cout<<"Enter destination name: ";
-        getline(cin, destinationName);
-        cout<<"Enter location: ";
-        getline(cin, location);
-        cout<<"Enter category: ";
-        cin>>category;
-        cout<<"Enter Visit Duration (days): ";
-        cin>>visitDuration;
-        cout<<"Enter Cost: ";
-        cin>>Cost;
-    }
-    void modifyDestination()
-    {
-        cin.ignore();
+        cin>>id;
         cout<<"Enter Destination Name: ";
-        getline(cin, destinationName);
+        cin>>ws;
+        getline(cin,name);
         cout<<"Enter Location: ";
-        getline(cin, location);
+        getline(cin,location);
         cout<<"Enter Category: ";
-        cin>>category;
-        cout<<"Enter Visit Duration(days): ";
-        cin>>visitDuration;
+        getline(cin,category);
+        cout<<"Enter Visit Duration: ";
+        cin>>days;
+        cout<<"Enter Capacity: ";
+        cin>>capacity;
         cout<<"Enter Cost: ";
-        cin>>Cost;
+        cin>>cost;
     }
-    void displayDestination()
+    void display()
     {
-        cout<<"Destination ID: "<<destinationId<<endl;
-        cout<<"Name: " << destinationName<<endl;
-        cout<<"Location: " <<location<<endl;
-        cout<<"Category: " << category<<endl;
-        cout<<"Visit duration: " <<visitDuration<<"days"<<endl;
-        cout<<"Cost: Rs." <<Cost<<endl;
+        cout<<"\nDestination ID: "<<id;
+        cout<<"\nName: "<<name;
+        cout<<"\nLocation: "<<location;
+        cout<<"\nCategory: "<<category;
+        cout<<"\nDuration: "<<days<<" days";
+        cout<<"\nCapacity: "<<capacity;
+        cout<<"\nCost: Rs."<<cost<<endl;
     }
 };
+
+// Trip Class
 class Trip
 {
 public:
-    int tripId, travellerId, destinationId;
-    string startDate, endDate, tripStatus;
+    int id,travellerId,destinationId;
+    string startDate,endDate,status;
     float budget;
-    void createTrip()
+    void add()
     {
         cout<<"Enter Trip ID: ";
-        cin>>tripId;
+        cin>>id;
         cout<<"Enter Traveller ID: ";
         cin>>travellerId;
         cout<<"Enter Destination ID: ";
@@ -119,28 +84,18 @@ public:
         cin>>startDate;
         cout<<"Enter End Date: ";
         cin>>endDate;
-        cout<<"Enter Trip Budget: ";
+        cout<<"Enter Budget: ";
         cin>>budget;
-        tripStatus="Planned";
+        status="Planned";
     }
-    void updateTrip()
+    void display()
     {
-        cout<<"Enter Start Date: ";
-        cin>>startDate;
-        cout<<"Enter End Date: ";
-        cin>>endDate;
-        cout<<"Enter Trip Budget: ";
-        cin>>budget;
+        cout<<"\nTrip ID: "<<id;
+        cout<<"\nTraveller ID: "<<travellerId;
+        cout<<"\nDestination ID: "<<destinationId;
+        cout<<"\nStart Date: "<<startDate;
+        cout<<"\nEnd Date: "<<endDate;
+        cout<<"\nBudget: Rs."<<budget;
+        cout<<"\nStatus: "<<status<<endl;
     }
-    void displayTrip()
-    {
-        cout<<"Trip ID: " <<tripId<<endl;
-        cout<<"Traveller ID: " <<travellerId<<endl;
-        cout<<"Destination ID: " <<destinationId<<endl;
-        cout<<"Start Date: " <<startDate<<endl;
-        cout<<"End Date: " <<endDate<<endl;
-        cout<<"Budget: Rs." <<budget<<endl;
-        cout<<"Status: " <<tripStatus<<endl;
-    }
-    
 };
