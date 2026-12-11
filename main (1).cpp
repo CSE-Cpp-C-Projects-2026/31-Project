@@ -9,7 +9,7 @@ public:
         cout<<"Enter Traveller ID: ";
         cin>>id;
         cout<<"Enter Name: ";
-        cin>>ws;
+        cin>>name;
         getline(cin,name);
         cout<<"Enter Phone Number: ";
         getline(cin,phone);
@@ -40,7 +40,7 @@ public:
         cout<<"Enter Destination ID: ";
         cin>>id;
         cout<<"Enter Destination Name: ";
-        cin>>ws;
+        cin>>name;
         getline(cin,name);
         cout<<"Enter Location: ";
         getline(cin,location);
