@@ -1,139 +1,107 @@
+// Itinerary Activity Class
 class Itinerary_Activity
 {
 public:
-    int activityId,tripId,dayNumber;
-    string startTime,endTime,location,notes;
-    int estimatedDuration;
-    void addActivity()
+    int id,tripId,day,duration;
+    string location,notes;
+    void add()
     {
         cout<<"Enter Activity ID: ";
-        cin>>activityId;
+        cin>>id;
         cout<<"Enter Trip ID: ";
         cin>>tripId;
         cout<<"Enter Day Number: ";
-        cin>>dayNumber;
-        cout<<"Enter Start Time (Hour:Min): ";
-        cin>>startTime;
-        cout<<"Enter End Time (Hour:Min): ";
-        cin>>endTime;
-        cout<<"Enter Activity Location: ";
-        cin>>location;
-        cout<<"Enter Duration in minutes: ";
-        cin>>estimatedDuration;
+        cin>>day;
+        cout<<"Enter Location: ";
+        cin>>ws;
+        getline(cin,location);
+        cout<<"Enter Duration: ";
+        cin>>duration;
         cout<<"Enter Notes: ";
-        cin>>notes;
+        cin>>ws;
+        getline(cin,notes);
     }
-    void updateActivity()
+    void display()
     {
-        cout<<"Enter Day Number: ";
-        cin>>dayNumber;
-        cout<<"Enter Start Time (Hour:Min): ";
-        cin>>startTime;
-        cout<<"Enter End Time (Hour:Min): ";
-        cin>>endTime;
-        cout<<"Enter Activity Location: ";
-        cin>>location;
-        cout<<"Enter Duration in minutes: ";
-        cin>>estimatedDuration;
-        cout<<"Enter Notes: ";
-        cin>>notes;
-    }
-    void displayActivity()
-    {
-        cout<<"\nActivity ID: "<<activityId
-            <<"\nTrip ID: "<<tripId
-            <<"\nDay: "<<dayNumber
-            <<"\nTime: "<<startTime<<" - "<<endTime
-            <<"\nLocation: "<<location
-            <<"\nDuration: "<<estimatedDuration<<" minutes"
-            <<"\nNotes: "<<notes<<"\n";
+        cout<<"\nActivity ID: "<<id;
+        cout<<"\nTrip ID: "<<tripId;
+        cout<<"\nDay: "<<day;
+        cout<<"\nLocation: "<<location;
+        cout<<"\nDuration: "<<duration<<" minutes";
+        cout<<"\nNotes: "<<notes<<endl;
     }
 };
+
+// Booking Expense Class
 class Booking_Expense
 {
 public:
-    int bookingId,tripId;
-    string bookingType,bookingReference,providerDetails;
-    string bookingDate,bookingStatus;
+    int id,tripId;
+    string type,provider,date,status;
     float amount;
-    void recordBooking()
+    void add()
     {
         cout<<"Enter Booking ID: ";
-        cin>>bookingId;
+        cin>>id;
         cout<<"Enter Trip ID: ";
         cin>>tripId;
-        cout<<"Enter Booking Type (Hotel/Transport/Activity): ";
-        cin>>bookingType;
-        cout<<"Enter Booking Reference: ";
-        cin>>bookingReference;
-        cout<<"Enter Provider Details: ";
-        cin>>providerDetails;
+        cout<<"Enter Booking Type: ";
+        cin>>ws;
+        getline(cin,type);
+        cout<<"Enter Provider Name: ";
+        getline(cin,provider);
         cout<<"Enter Booking Date: ";
-        cin>>bookingDate;
-        cout<<"Enter Booking Amount: ";
+        cin>>date;
+        cout<<"Enter Amount: ";
         cin>>amount;
-        bookingStatus="Planned";
+        status="Planned";
     }
-    void updateBooking()
+    void display()
     {
-        cout<<"Enter Provider Details: ";
-        cin>>providerDetails;
-        cout<<"Enter Booking Date: ";
-        cin>>bookingDate;
-        cout<<"Enter Booking Amount: ";
-        cin>>amount;
-    }
-    void displayBooking()
-    {
-        cout<<"\nBooking ID: "<<bookingId
-            <<"\nTrip ID: "<<tripId
-            <<"\nType: "<<bookingType
-            <<"\nReference: "<<bookingReference
-            <<"\nProvider: "<<providerDetails
-            <<"\nDate: "<<bookingDate
-            <<"\nAmount: Rs."<<amount
-            <<"\nStatus: "<<bookingStatus<<"\n";
+        cout<<"\nBooking ID: "<<id;
+        cout<<"\nTrip ID: "<<tripId;
+        cout<<"\nType: "<<type;
+        cout<<"\nProvider: "<<provider;
+        cout<<"\nDate: "<<date;
+        cout<<"\nAmount: Rs."<<amount;
+        cout<<"\nStatus: "<<status<<endl;
     }
 };
+
+// Expense Class
 class Expense
 {
 public:
-    int expenseId,tripId;
-    string category,expenseDate,payer;
-    float estimatedAmount,actualAmount;
-    void estimateCost()
+    int id,tripId;
+    string category,date,payer;
+    float estimated,actual;
+    void add()
     {
         cout<<"Enter Expense ID: ";
-        cin>>expenseId;
+        cin>>id;
         cout<<"Enter Trip ID: ";
         cin>>tripId;
-        cout<<"Enter Expense Category: ";
-        cin>>category;
+        cout<<"Enter Category: ";
+        cin>>ws;
+        getline(cin,category);
         cout<<"Enter Estimated Amount: ";
-        cin>>estimatedAmount;
-        actualAmount=0;
-        cout<<"Enter Expense Date: ";
-        cin>>expenseDate;
-        cout<<"Enter Payer Name: ";
-        cin>>payer;
-    }
-    void recordExpense()
-    {
+        cin>>estimated;
         cout<<"Enter Actual Amount: ";
-        cin>>actualAmount;
-        cout<<"Enter Expense Date: ";
-        cin>>expenseDate;
+        cin>>actual;
+        cout<<"Enter Date: ";
+        cin>>date;
         cout<<"Enter Payer Name: ";
-        cin>>payer;
+        cin>>ws;
+        getline(cin,payer);
     }
-    void displayExpense()
+    void display()
     {
-        cout<<"\nExpense ID: "<<expenseId
-            <<"\nTrip ID: "<<tripId
-            <<"\nCategory: "<<category
-            <<"\nEstimated Amount: Rs."<<estimatedAmount
-            <<"\nActual Amount: Rs."<<actualAmount
-            <<"\nDate: "<<expenseDate
-            <<"\nPayer: "<<payer<<"\n";
+        cout<<"\nExpense ID: "<<id;
+        cout<<"\nTrip ID: "<<tripId;
+        cout<<"\nCategory: "<<category;
+        cout<<"\nEstimated Amount: Rs."<<estimated;
+        cout<<"\nActual Amount: Rs."<<actual;
+        cout<<"\nDate: "<<date;
+        cout<<"\nPayer: "<<payer<<endl;
     }
 };
